@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UAE 100 — A Century of Vision</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Tajawal:wght@300;400;700;800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+:root {
+  --gold:#C8960C; --gold-l:#F0C040; --gold-p:#FDF6DC;
+  --green:#00563F; --green-b:#1DAF78;
+  --red:#CC1E2A; --black:#070707; --off:#0E0E0E;
+  --white:#FEFCF5; --cream:#F2E6B8;
+  --muted:rgba(255,255,255,0.52);
+  --card:rgba(255,255,255,0.03);
+  --border:rgba(200,150,12,0.18);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--white);font-family:'Tajawal',sans-serif;overflow-x:hidden;}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(7,7,7,0.88);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;gap:28px;
+  padding:12px 32px;flex-wrap:wrap;}
+.nav a{font-family:'Courier Prime',monospace;font-size:11px;
+  color:var(--muted);text-decoration:none;letter-spacing:0.2em;
+  text-transform:uppercase;transition:color 0.2s;cursor:pointer;}
+.nav a:hover{color:var(--gold-l);}
+.nav-flag{font-size:18px;margin-right:8px;}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  padding:100px 24px 80px;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse 90% 60% at 50% 40%,rgba(0,86,63,0.16) 0%,transparent 65%),
+    radial-gradient(ellipse 60% 50% at 50% 95%,rgba(200,150,12,0.09) 0%,transparent 60%),
+    linear-gradient(180deg,#070707 0%,#0B1810 50%,#070707 100%);}
+.hero-grid{position:absolute;inset:0;pointer-events:none;
+  background-image:repeating-linear-gradient(0deg,rgba(200,150,12,0.035) 0,transparent 1px,transparent 64px),
+    repeating-linear-gradient(90deg,rgba(200,150,12,0.035) 0,transparent 1px,transparent 64px);}
+.flag-bar{position:absolute;left:0;top:0;bottom:0;width:12px;
+  background:linear-gradient(to bottom,#CE1126 33.3%,#fff 33.3% 66.6%,#009E60 66.6%);}
+.eyebrow{font-family:'Courier Prime',monospace;font-size:10px;
+  letter-spacing:0.45em;color:var(--gold);text-transform:uppercase;margin-bottom:16px;}
+.hero-num{font-family:'Playfair Display',serif;
+  font-size:clamp(120px,28vw,240px);font-weight:900;line-height:0.8;
+  background:linear-gradient(140deg,#8B6A00 0%,#F0C040 35%,#C8960C 65%,#F5D060 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  letter-spacing:-8px;}
+.hero-title{font-family:'Playfair Display',serif;
+  font-size:clamp(18px,3.5vw,40px);font-weight:400;
+  letter-spacing:0.2em;margin:8px 0 4px;}
+.hero-sub{font-family:'Courier Prime',monospace;font-size:10px;
+  color:var(--muted);letter-spacing:0.35em;text-transform:uppercase;margin-bottom:48px;}
+.hero-pills{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;}
+.pill{background:rgba(200,150,12,0.10);border:1px solid rgba(200,150,12,0.28);
+  border-radius:8px;padding:11px 20px;font-family:'Courier Prime',monospace;
+  font-size:13px;color:var(--gold-l);}
+.pill small{color:var(--muted);font-size:10px;display:block;margin-top:2px;}
+
+/* SECTION */
+.wrap{max-width:1280px;margin:0 auto;padding:80px 32px;}
+.rule{width:100%;height:1px;background:linear-gradient(to right,transparent,rgba(200,150,12,0.35),transparent);}
+.s-eye{font-family:'Courier Prime',monospace;font-size:10px;
+  letter-spacing:0.4em;color:var(--gold);text-transform:uppercase;margin-bottom:8px;}
+.s-head{font-family:'Playfair Display',serif;
+  font-size:clamp(24px,4.5vw,50px);font-weight:700;color:var(--gold-l);margin-bottom:6px;}
+.s-desc{font-size:14px;color:var(--muted);max-width:680px;line-height:1.75;margin-bottom:48px;}
+
+/* MATH SECTION */
+.math-bg{background:linear-gradient(160deg,#0C1A10,#070E09);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:80px 32px;}
+.math-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;}
+.mc{background:rgba(200,150,12,0.06);border:1px solid rgba(200,150,12,0.20);
+  border-radius:12px;padding:24px;position:relative;overflow:hidden;}
+.mc::before{content:'';position:absolute;top:0;right:0;width:80px;height:80px;
+  background:radial-gradient(circle at top right,rgba(200,150,12,0.13),transparent 70%);}
+.mc-rule{font-family:'Courier Prime',monospace;font-size:9px;letter-spacing:0.35em;
+  color:var(--gold);text-transform:uppercase;margin-bottom:8px;}
+.mc-formula{font-family:'Courier Prime',monospace;font-size:19px;color:var(--gold-l);
+  font-weight:700;margin-bottom:10px;line-height:1.3;}
+.mc-body{font-size:13px;color:rgba(255,255,255,0.78);line-height:1.65;margin-bottom:10px;}
+.mc-res{font-family:'Courier Prime',monospace;font-size:11px;color:#7EE8A2;
+  background:rgba(126,232,162,0.08);border-radius:4px;padding:5px 10px;display:inline-block;}
+
+/* CHARTS */
+.chart-bg{background:linear-gradient(160deg,#060D09,#080F0A);padding:80px 32px;
+  border-top:1px solid var(--border);}
+.chart-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+@media(max-width:768px){.chart-grid{grid-template-columns:1fr;}}
+.chart-box{background:rgba(255,255,255,0.03);border:1px solid rgba(200,150,12,0.15);
+  border-radius:12px;padding:24px;}
+.chart-box h3{font-family:'Playfair Display',serif;font-size:15px;color:var(--gold-l);margin-bottom:4px;}
+.chart-box .formula{font-family:'Courier Prime',monospace;font-size:11px;color:var(--muted);
+  margin-bottom:16px;line-height:1.5;}
+.chart-full{grid-column:1/-1;}
+
+/* FACTS */
+.facts-bg{background:var(--black);padding:80px 32px;}
+.facts-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px;}
+.fbtn{font-family:'Courier Prime',monospace;font-size:10px;letter-spacing:0.15em;
+  text-transform:uppercase;padding:6px 14px;border-radius:4px;cursor:pointer;
+  border:1px solid rgba(200,150,12,0.22);background:transparent;color:var(--muted);transition:all 0.2s;}
+.fbtn:hover,.fbtn.on{background:rgba(200,150,12,0.14);color:var(--gold-l);border-color:rgba(200,150,12,0.45);}
+.facts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:9px;}
+.fc{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);
+  border-radius:8px;padding:13px;transition:all 0.2s;position:relative;overflow:hidden;}
+.fc:hover{background:rgba(200,150,12,0.07);border-color:rgba(200,150,12,0.33);transform:translateY(-3px);}
+.fc-num{font-family:'Courier Prime',monospace;font-size:9px;color:rgba(200,150,12,0.3);
+  position:absolute;top:7px;right:8px;}
+.fc-icon{font-size:21px;margin-bottom:6px;display:block;}
+.fc-text{font-size:11.5px;line-height:1.55;color:rgba(255,255,255,0.83);}
+.fc-tag{display:inline-block;margin-top:6px;font-size:9px;letter-spacing:0.1em;
+  text-transform:uppercase;padding:2px 7px;border-radius:3px;font-family:'Courier Prime',monospace;}
+.tc{background:rgba(0,86,63,0.32);color:#7EE8A2;}
+.tm{background:rgba(204,30,42,0.22);color:#FF9AA0;}
+.tn{background:rgba(0,110,190,0.22);color:#8AC8F0;}
+.tt{background:rgba(200,150,12,0.18);color:var(--gold-l);}
+.tf{background:rgba(155,100,200,0.22);color:#D4A8FF;}
+
+/* TIMELINE */
+.tl-bg{background:var(--black);padding:80px 32px;border-top:1px solid var(--border);}
+.tl-mathbox{background:rgba(200,150,12,0.06);border:1px solid rgba(200,150,12,0.2);
+  border-radius:10px;padding:16px 22px;font-family:'Courier Prime',monospace;
+  font-size:12px;color:var(--gold-l);margin-bottom:50px;line-height:1.85;display:inline-block;}
+.timeline{position:relative;padding-left:52px;}
+.timeline::before{content:'';position:absolute;left:14px;top:10px;bottom:10px;width:2px;
+  background:linear-gradient(to bottom,var(--gold),var(--green-b),var(--gold));border-radius:2px;}
+.tli{position:relative;margin-bottom:38px;}
+.tli-dot{position:absolute;left:-43px;top:10px;width:14px;height:14px;
+  border-radius:50%;border:2px solid var(--gold);background:var(--black);
+  box-shadow:0 0 8px rgba(200,150,12,0.45);}
+.tli-dot.maj{background:var(--gold);width:18px;height:18px;left:-45px;top:8px;}
+.tli-yr{font-family:'Courier Prime',monospace;font-size:12px;color:var(--gold);font-weight:700;margin-bottom:3px;}
+.tli-ev{font-family:'Playfair Display',serif;font-size:17px;color:var(--white);font-weight:700;margin-bottom:4px;}
+.tli-desc{font-size:13px;color:var(--muted);line-height:1.65;max-width:720px;}
+.tli-math{display:inline-block;margin-top:5px;font-family:'Courier Prime',monospace;
+  font-size:11px;color:#7EE8A2;background:rgba(126,232,162,0.09);border-radius:4px;padding:3px 9px;}
+
+/* PROJECTIONS */
+.proj-bg{background:linear-gradient(160deg,#050D09,#080F0B);padding:80px 32px;
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:20px;}
+.proj-card{background:rgba(255,255,255,0.03);border:1px solid rgba(200,150,12,0.16);
+  border-radius:12px;padding:22px;}
+.proj-card h3{font-family:'Playfair Display',serif;font-size:16px;color:var(--gold-l);margin-bottom:6px;}
+.proj-formula{font-family:'Courier Prime',monospace;font-size:12px;color:rgba(200,150,12,0.7);
+  margin-bottom:12px;line-height:1.6;}
+.proj-card p{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:10px;}
+.proj-val{font-family:'Courier Prime',monospace;font-size:14px;color:#7EE8A2;
+  background:rgba(126,232,162,0.08);border-radius:4px;padding:6px 10px;display:inline-block;margin-top:4px;}
+
+/* KINDNESS */
+.kind-bg{background:var(--black);padding:80px 32px;}
+.kind-bars{max-width:1280px;margin:0 auto;}
+.krow{display:grid;grid-template-columns:220px 1fr 90px;align-items:center;gap:14px;margin-bottom:14px;}
+@media(max-width:600px){.krow{grid-template-columns:120px 1fr 60px;}}
+.klab{font-size:13px;color:rgba(255,255,255,0.8);text-align:right;}
+.ktrack{height:26px;background:rgba(255,255,255,0.05);border-radius:4px;overflow:hidden;}
+.kfill{height:100%;border-radius:4px;
+  background:linear-gradient(to right,var(--green),var(--gold-l));
+  animation:barGrow 1.6s ease-out both;}
+@keyframes barGrow{from{width:0!important;}}
+.kval{font-family:'Courier Prime',monospace;font-size:12px;color:var(--gold-l);}
+.kcat{font-family:'Playfair Display',serif;font-size:15px;color:var(--gold);
+  margin:26px 0 10px;border-bottom:1px solid rgba(200,150,12,0.18);padding-bottom:5px;}
+
+/* FOOTER */
+.footer{background:linear-gradient(to top,#040C07,#070707);
+  border-top:1px solid rgba(200,150,12,0.2);text-align:center;padding:60px 32px;}
+.footer h2{font-family:'Playfair Display',serif;font-size:28px;color:var(--gold-l);margin-bottom:8px;}
+.footer p{font-family:'Courier Prime',monospace;font-size:11px;color:var(--muted);
+  letter-spacing:0.3em;text-transform:uppercase;}
+
+/* ANIM */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+.tli{animation:fadeUp 0.45s ease both;}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <span class="nav-flag">🇦🇪</span>
+  <a onclick="scrollTo('math')">Mathematics</a>
+  <a onclick="scrollTo('charts')">Graphs</a>
+  <a onclick="scrollTo('facts')">100 Facts</a>
+  <a onclick="scrollTo('kindness')">Kindness</a>
+  <a onclick="scrollTo('timeline')">Timeline</a>
+  <a onclick="scrollTo('future')">Future</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="flag-bar"></div>
+  <div class="eyebrow">2 December 1971 — 2 December 2071</div>
+  <div class="hero-num">100</div>
+  <div class="hero-title">Years of the United Arab Emirates</div>
+  <div class="hero-sub">Culture · Science · Kindness · Vision · Mathematics</div>
+  <div class="hero-pills">
+    <div class="pill">1971 + 10² = 2071 <small>Centennial Formula</small></div>
+    <div class="pill">10¹ × 10¹ = 10² years <small>Law of Exponents</small></div>
+    <div class="pill">7 Emirates · 1 Nation · ∞ Ambition<small>Set Theory of Unity</small></div>
+    <div class="pill">lim(t→∞) K(t) = ∞ <small>Kindness diverges</small></div>
+  </div>
+</section>
+<div class="rule"></div>
+
+<!-- MATHEMATICS -->
+<section class="math-bg" id="math">
+  <div class="wrap" style="padding-top:0;padding-bottom:0;">
+    <div class="s-eye">The Mathematics of a Nation</div>
+    <div class="s-head">Laws that governed UAE's rise</div>
+    <div class="s-desc">Every leap UAE made — from fishing villages to skyscrapers, from oil fields to Mars — obeys mathematical laws. Here is how the numbers tell the story.</div>
+    <div class="math-grid">
+      <div class="mc">
+        <div class="mc-rule">Law of Exponents</div>
+        <div class="mc-formula">aⁿ × aᵐ = aⁿ⁺ᵐ</div>
+        <div class="mc-body">UAE's GDP grew from $900M (1971) to $500B (2023). That's 10² × 10² × base compounding — small yearly growth rates multiplying into enormous sums. Like 10² × 10³ = 10⁵, decade-on-decade growth stacks exponentially.</div>
+        <div class="mc-res">$900M × (1.09)^52 ≈ $70B model | Actual $500B — surpassed theory</div>
+      </div>
+      <div class="mc">
+        <div class="mc-rule">Geometric Series</div>
+        <div class="mc-formula">S = a(rⁿ−1)/(r−1)</div>
+        <div class="mc-body">Population grew from 180,000 (1971) to 9.9M (2023) — a geometric series with ratio r ≈ 1.8 per decade. Each term is 1.8× the previous. The cumulative sum S represents every person's total contribution to the nation's story.</div>
+        <div class="mc-res">P(t) = 180,000 × (1.8)^5.2 ≈ 4M (model) | Actual 9.9M — migration amplifies</div>
+      </div>
+      <div class="mc">
+        <div class="mc-rule">Compound Interest</div>
+        <div class="mc-formula">A = P(1 + r/n)^(nt)</div>
+        <div class="mc-body">UAE's sovereign wealth fund ADIA — $993B in 2023 — grows via compound returns. At 7% annual return compounded quarterly: A = 993 × (1 + 0.07/4)^(4×10) ≈ $1.98 Trillion by 2033. Compound growth is the engine of national wealth.</div>
+        <div class="mc-res">ADIA(2033) ≈ $1.98T | Doubling time = ln2/0.07 ≈ 9.9 years</div>
+      </div>
+      <div class="mc">
+        <div class="mc-rule">Logarithmic Growth (HDI)</div>
+        <div class="mc-formula">L(t) = 1/(1 + e^(−r(t−t₀)))</div>
+        <div class="mc-body">UAE's Human Development Index follows a logistic (S-curve) from 0.53 (1971) to 0.91 (2023). Early gains are fast, then the curve flattens as HDI approaches 1.0. This is the mathematics of near-perfection — each improvement harder than the last.</div>
+        <div class="mc-res">L(2023) = 0.912 | Ceiling: L → 1.0 as t → ∞ (never fully reached)</div>
+      </div>
+      <div class="mc">
+        <div class="mc-rule">Power Law (Infrastructure)</div>
+        <div class="mc-formula">d/dx [xⁿ] = n·xⁿ⁻¹</div>
+        <div class="mc-body">Rate of UAE's building boom (skyscrapers, metro, airports) is the derivative of cumulative construction. Peak rate was 2000–2015. f(x) = x³ → f'(x) = 3x² shows steepest rate at decade 4. Burj Khalifa at 828m is the global maximum of human vertical ambition.</div>
+        <div class="mc-res">828m = f(x) max | 22×10⁶ man-hours ÷ 8,760 = 2,511 person-years of effort</div>
+      </div>
+      <div class="mc">
+        <div class="mc-rule">Fibonacci &amp; Islamic Art</div>
+        <div class="mc-formula">Fₙ = Fₙ₋₁ + Fₙ₋₂ → φ = 1.618</div>
+        <div class="mc-body">Every mosque dome, Arabic tile pattern, and the Sheikh Zayed Grand Mosque's 82 domes follow golden ratio proportions. φ = (1+√5)/2 ≈ 1.618. The Fibonacci sequence converges to φ — the same ratio found in desert dunes, arabesque patterns, and the nautilus shells of Fujairah.</div>
+        <div class="mc-res">Mosque column ratio ≈ 1.618 | Arabesque 8-fold symmetry → cos(45°) = √2/2</div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="rule"></div>
+
+<!-- CHARTS / GRAPHS -->
+<section class="chart-bg" id="charts">
+  <div class="wrap" style="padding-top:0;padding-bottom:0;">
+    <div class="s-eye">Data Visualisation</div>
+    <div class="s-head">A century in graphs</div>
+    <div class="s-desc">Real data modelled through mathematical functions — GDP exponential, HDI logistic, population geometric, kindness compound, technology Moore's Law. Each graph is a proof.</div>
+    <div class="chart-grid">
+      <div class="chart-box chart-full">
+        <h3>UAE GDP 1971–2071 — Exponential Growth with Future Projection</h3>
+        <div class="formula">G(t) = G₀ · eʳᵗ where G₀ = $0.9B, r = 0.095 | Projected: G(2071) if r = 0.04 (mature economy) → $2,400B</div>
+        <canvas id="gdpChart" height="120"></canvas>
+      </div>
+      <div class="chart-box">
+        <h3>Population Growth — Geometric Series</h3>
+        <div class="formula">P(n) = 180,000 × rⁿ | r ≈ 1.8/decade | Projection 2071: ~18–22 million</div>
+        <canvas id="popChart" height="220"></canvas>
+      </div>
+      <div class="chart-box">
+        <h3>Human Development Index — Logistic Curve</h3>
+        <div class="formula">HDI(t) = 1/(1+e^(−0.072(t−25))) | Ceiling = 1.0 | Projected 2071: 0.97</div>
+        <canvas id="hdiChart" height="220"></canvas>
+      </div>
+      <div class="chart-box">
+        <h3>Technology Adoption — Moore's Law × UAE</h3>
+        <div class="formula">Tech(t) = T₀ × 2^(t/2) | Internet users: 0 (1990) → 9.6M (2023) → saturation 2035</div>
+        <canvas id="techChart" height="220"></canvas>
+      </div>
+      <div class="chart-box">
+        <h3>UAE Foreign Aid — Compound Kindness</h3>
+        <div class="formula">K(t) = K₀(1+r)^t | K₀ = $0.05B (1971) | r ≈ 0.14 | K(2023) = $7.4B | K(2071) ≈ $280B</div>
+        <canvas id="aidChart" height="220"></canvas>
+      </div>
+      <div class="chart-box">
+        <h3>Renewable Energy Mix — UAE 2071 Forecast</h3>
+        <div class="formula">Solar irradiance: 5.5 kWh/m²/day | UAE target: 44% clean energy 2050 → 90% by 2071</div>
+        <canvas id="energyChart" height="220"></canvas>
+      </div>
+      <div class="chart-box">
+        <h3>Kindness Dimensions — UAE 2023 (Radar)</h3>
+        <div class="formula">K_total = ∑ᵢ wᵢKᵢ | Weighted sum across 6 generosity dimensions | UAE #1 globally</div>
+        <canvas id="radarChart" height="220"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="rule"></div>
+
+<!-- 100 FACTS -->
+<section class="facts-bg" id="facts">
+  <div class="wrap" style="padding-top:0;padding-bottom:0;">
+    <div class="s-eye">Cultural Encyclopedia</div>
+    <div class="s-head">100 Facts of UAE Culture</div>
+    <div class="s-desc">From ancient Bedouin wisdom to the first Arab mission to Mars — every fact a thread in the tapestry of a nation that turned desert sands into a global civilisation.</div>
+    <div class="facts-filters">
+      <button class="fbtn on" onclick="filt('all',this)">All 100</button>
+      <button class="fbtn" onclick="filt('c',this)">Culture</button>
+      <button class="fbtn" onclick="filt('t',this)">Tradition</button>
+      <button class="fbtn" onclick="filt('m',this)">Modern</button>
+      <button class="fbtn" onclick="filt('n',this)">Nature</button>
+      <button class="fbtn" onclick="filt('f',this)">Faith</button>
+    </div>
+    <div class="facts-grid" id="fg"></div>
+  </div>
+</section>
+<div class="rule"></div>
+
+<!-- KINDNESS BARS -->
+<section class="kind-bg" id="kindness">
+  <div class="wrap" style="padding-top:0;padding-bottom:0;">
+    <div class="s-eye">Quantifying Generosity</div>
+    <div class="s-head">100 Years of Kindness</div>
+    <div class="s-desc">The UAE's kindness K(t) = K₀·e^(rt) has grown exponentially. Ranked #1 globally in the World Giving Index 2022, UAE's generosity is a mathematical proof of humanity's highest values.</div>
+    <div class="kind-bars" id="kb"></div>
+  </div>
+</section>
+<div class="rule"></div>
+
+<!-- TIMELINE -->
+<section class="tl-bg" id="timeline">
+  <div class="wrap" style="padding-top:0;padding-bottom:0;">
+    <div class="s-eye">Chronological Record</div>
+    <div class="s-head">100-Year Timeline 1971–2071</div>
+    <div class="s-desc">Each event mapped to its mathematical significance — from union to Mars, from oil to solar, from 180,000 people to a projected 20 million.</div>
+    <div class="tl-mathbox">
+      Year(n) = 1971 + n where n ∈ {0,1,...,100} · Decade(k) = 1971 + 10k · D(5) = 2021 Golden Jubilee · D(10) = 2071 Centennial<br>
+      Growth metric G(n) = G₀ × eʳⁿ shows every decade amplifies the last by factor eʳ — in UAE's case, this factor exceeded 1.8 for 5 consecutive decades.
+    </div>
+    <div class="timeline" id="tl"></div>
+  </div>
+</section>
+<div class="rule"></div>
+
+<!-- FUTURE PROJECTIONS -->
+<section class="proj-bg" id="future">
+  <div class="wrap" style="padding-top:0;padding-bottom:0;">
+    <div class="s-eye">Mathematical Forecasting</div>
+    <div class="s-head">What will happen by 2071?</div>
+    <div class="s-desc">Using exponential models, logistic curves, geometric series, and Moore's Law — here are deep projections for UAE's next 50 years. The maths makes predictions; the people make them real.</div>
+    <div class="proj-grid" id="pg"></div>
+  </div>
+</section>
+
+<div class="rule"></div>
+<footer class="footer">
+  <div style="font-size:36px;margin-bottom:12px">🇦🇪</div>
+  <h2>بالحب، الوحدة، والرياضيات</h2>
+  <p style="font-style:italic;margin:4px 0 12px">By Love, Unity, and Mathematics</p>
+  <p>UAE 1971 → 2071 · 7 Emirates · 1 Nation · ∞ Kindness</p>
+  <div style="margin-top:20px;font-family:'Courier Prime',monospace;font-size:11px;color:rgba(200,150,12,0.35);">
+    ∑(UAE contributions) = lim(t→∞) K(t) = ∞
+  </div>
+</footer>
+
+<script>
+/* ══ SMOOTH SCROLL ══ */
+function scrollTo(id){
+  const el=document.getElementById(id);
+  if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ══ CHART.JS DEFAULTS ══ */
+Chart.defaults.color='rgba(255,255,255,0.55)';
+Chart.defaults.borderColor='rgba(200,150,12,0.12)';
+Chart.defaults.font.family="'Courier Prime', monospace";
+Chart.defaults.font.size=11;
+
+const GOLD='#C8960C', GOLD_L='#F0C040', GREEN='#1DAF78', RED='#CC1E2A', TEAL='#2ABFBF';
+
+/* ══ GDP CHART ══ */
+(()=>{
+  const yrs=[1971,1980,1990,2000,2010,2015,2020,2023,2030,2040,2050,2060,2071];
+  const actual=[0.9,29,50,100,300,380,410,500,null,null,null,null,null];
+  const proj=[null,null,null,null,null,null,null,500,700,1000,1500,2000,2700];
+  new Chart(document.getElementById('gdpChart'),{
+    type:'line',
+    data:{labels:yrs,datasets:[
+      {label:'Historical GDP ($B)',data:actual,borderColor:GOLD_L,backgroundColor:'rgba(240,192,64,0.10)',
+       fill:true,tension:0.4,pointRadius:4,pointBackgroundColor:GOLD_L},
+      {label:'Projected GDP ($B)',data:proj,borderColor:'rgba(29,175,120,0.8)',
+       backgroundColor:'rgba(29,175,120,0.07)',fill:true,tension:0.4,
+       borderDash:[6,4],pointRadius:4,pointBackgroundColor:GREEN}
+    ]},
+    options:{responsive:true,plugins:{legend:{position:'top'}},
+      scales:{y:{title:{display:true,text:'USD Billion'},ticks:{callback:v=>v+'B'}},
+              x:{title:{display:true,text:'Year'}}}}
+  });
+})();
+
+/* ══ POP CHART ══ */
+(()=>{
+  const yrs=['1971','1980','1990','2000','2010','2020','2030','2040','2050','2071'];
+  const hist=[0.18,1.04,1.84,3.27,8.26,9.77,null,null,null,null];
+  const proj=[null,null,null,null,null,9.77,11.5,14,16.5,20];
+  new Chart(document.getElementById('popChart'),{
+    type:'bar',
+    data:{labels:yrs,datasets:[
+      {label:'Historical (M)',data:hist,backgroundColor:'rgba(200,150,12,0.55)',borderColor:GOLD,borderWidth:1},
+      {label:'Projected (M)',data:proj,backgroundColor:'rgba(29,175,120,0.4)',borderColor:GREEN,borderWidth:1,borderDash:[4,4]}
+    ]},
+    options:{responsive:true,plugins:{legend:{position:'top'}},
+      scales:{y:{title:{display:true,text:'Million People'}},x:{title:{display:true,text:'Year'}}}}
+  });
+})();
+
+/* ══ HDI CHART ══ */
+(()=>{
+  const yrs=['1971','1980','1990','2000','2010','2020','2030','2050','2071'];
+  const hdi=[0.53,0.65,0.73,0.82,0.87,0.90,0.92,0.95,0.97];
+  new Chart(document.getElementById('hdiChart'),{
+    type:'line',
+    data:{labels:yrs,datasets:[{
+      label:'HDI (0–1 scale)',data:hdi,
+      borderColor:'#8AC8F0',backgroundColor:'rgba(138,200,240,0.10)',
+      fill:true,tension:0.5,pointRadius:5,pointBackgroundColor:'#8AC8F0'
+    },{
+      label:'Ceiling (1.0)',data:yrs.map(()=>1.0),
+      borderColor:'rgba(255,255,255,0.15)',borderDash:[4,4],
+      pointRadius:0,fill:false
+    }]},
+    options:{responsive:true,plugins:{legend:{position:'top'}},
+      scales:{y:{min:0.45,max:1.02,title:{display:true,text:'HDI Score'}},
+              x:{title:{display:true,text:'Year'}}}}
+  });
+})();
+
+/* ══ TECH CHART ══ */
+(()=>{
+  const yrs=['1990','1995','2000','2005','2010','2015','2020','2025','2030','2040','2071'];
+  const internet=[0,0.1,1.5,3.5,7,8.5,9.5,9.8,9.9,9.95,9.99];
+  const ai=[0,0,0,0,0.5,2,5,8,9.5,9.9,9.99];
+  new Chart(document.getElementById('techChart'),{
+    type:'line',
+    data:{labels:yrs,datasets:[
+      {label:'Internet Penetration (M users)',data:internet,borderColor:TEAL,
+       backgroundColor:'rgba(42,191,191,0.1)',fill:true,tension:0.5,pointRadius:4},
+      {label:'AI Adoption Index (0–10)',data:ai,borderColor:'#D4A8FF',
+       backgroundColor:'rgba(212,168,255,0.08)',fill:true,tension:0.5,pointRadius:4}
+    ]},
+    options:{responsive:true,plugins:{legend:{position:'top'}},
+      scales:{y:{title:{display:true,text:'Adoption Scale'}},x:{title:{display:true,text:'Year'}}}}
+  });
+})();
+
+/* ══ AID CHART ══ */
+(()=>{
+  const yrs=['1971','1980','1990','2000','2010','2015','2020','2023','2035','2050','2071'];
+  const hist=[0.05,0.5,1.2,2.5,4,5.5,6.8,7.4,null,null,null];
+  const proj=[null,null,null,null,null,null,null,7.4,18,65,280];
+  new Chart(document.getElementById('aidChart'),{
+    type:'line',
+    data:{labels:yrs,datasets:[
+      {label:'Historical Aid ($B)',data:hist,borderColor:GREEN,
+       backgroundColor:'rgba(29,175,120,0.10)',fill:true,tension:0.4,pointRadius:4,pointBackgroundColor:GREEN},
+      {label:'Projected Aid ($B)',data:proj,borderColor:'rgba(29,175,120,0.5)',
+       backgroundColor:'rgba(29,175,120,0.05)',fill:true,tension:0.4,
+       borderDash:[5,4],pointRadius:4,pointBackgroundColor:GREEN}
+    ]},
+    options:{responsive:true,plugins:{legend:{position:'top'}},
+      scales:{y:{title:{display:true,text:'USD Billion'}},x:{title:{display:true,text:'Year'}}}}
+  });
+})();
+
+/* ══ ENERGY CHART ══ */
+(()=>{
+  new Chart(document.getElementById('energyChart'),{
+    type:'doughnut',
+    data:{
+      labels:['Solar (projected 2071)','Nuclear','Natural Gas (remaining)','Wind','Other Renewables'],
+      datasets:[{
+        data:[55,20,10,10,5],
+        backgroundColor:['rgba(240,192,64,0.8)','rgba(138,200,240,0.7)',
+          'rgba(200,100,100,0.6)','rgba(29,175,120,0.7)','rgba(212,168,255,0.7)'],
+        borderColor:'rgba(255,255,255,0.1)',borderWidth:2
+      }]
+    },
+    options:{responsive:true,plugins:{legend:{position:'right',labels:{boxWidth:12}}}}
+  });
+})();
+
+/* ══ RADAR CHART ══ */
+(()=>{
+  new Chart(document.getElementById('radarChart'),{
+    type:'radar',
+    data:{
+      labels:['Foreign Aid','Volunteering','Helping Strangers','Donations','Food Security Aid','Disaster Relief'],
+      datasets:[
+        {label:'UAE 2023',data:[95,88,92,90,97,94],
+         borderColor:GOLD_L,backgroundColor:'rgba(240,192,64,0.15)',pointBackgroundColor:GOLD_L,pointRadius:4},
+        {label:'Global Average',data:[50,55,60,52,48,55],
+         borderColor:'rgba(255,255,255,0.3)',backgroundColor:'rgba(255,255,255,0.05)',pointRadius:3}
+      ]
+    },
+    options:{responsive:true,
+      scales:{r:{min:0,max:100,ticks:{stepSize:20},
+        grid:{color:'rgba(200,150,12,0.1)'},
+        pointLabels:{font:{size:10}}}},
+      plugins:{legend:{position:'top'}}}
+  });
+})();
+
+/* ══ FACTS DATA ══ */
+const facts=[
+  {i:"🐪",t:"Camel racing is 4,000 years old. Camels run at 65 km/h — kinetic energy KE = ½mv² = ½×500×(65/3.6)² ≈ 81,500 J.",cat:"t",tag:"tt",lab:"Tradition"},
+  {i:"🦅",t:"Falconry is UNESCO heritage. Falcon dives at 320 km/h — terminal velocity where drag = gravity: F_drag = ½ρv²C_d·A.",cat:"t",tag:"tt",lab:"Tradition"},
+  {i:"☕",t:"Gahwa (Arabic coffee) served in Finjan cups. Optimal pour angle θ = 45° minimises turbulence for smooth laminar flow.",cat:"c",tag:"tc",lab:"Culture"},
+  {i:"🕌",t:"Sheikh Zayed Grand Mosque: 82 domes, 1,096 columns. Dome geometry = hemisphere volume V = (2/3)πr³.",cat:"f",tag:"tf",lab:"Faith"},
+  {i:"🌴",t:"UAE has 44 million date palms — one of the world's densest. Dates have glucose:fructose ratio = 1:1, perfect energy source.",cat:"n",tag:"tn",lab:"Nature"},
+  {i:"🏗️",t:"Burj Khalifa 828m — if a stone dropped from top, it takes t = √(2h/g) = √(2×828/9.8) ≈ 13 seconds to land.",cat:"m",tag:"tm",lab:"Modern"},
+  {i:"🌊",t:"Palm Jumeirah adds 78km of new coastline using 94M m³ of material — mass ≈ 94×10⁶ × 1,600 kg/m³ ≈ 150 billion kg.",cat:"m",tag:"tm",lab:"Modern"},
+  {i:"🎨",t:"Henna patterns use fractal self-similarity — a Sierpinski-triangle-like recursion: each motif contains scaled copies of itself.",cat:"t",tag:"tt",lab:"Tradition"},
+  {i:"🐟",t:"Persian Gulf has 600+ fish species. UAE's pre-oil fishing catch followed sinusoidal seasonal oscillation C(t) = A·sin(2πt/12).",cat:"n",tag:"tn",lab:"Nature"},
+  {i:"🌙",t:"Islamic lunar calendar: 354 days/year. Drift from solar = 365.25−354 = 11.25 days/yr → full cycle through seasons in 365.25/11.25 ≈ 33 years.",cat:"f",tag:"tf",lab:"Faith"},
+  {i:"🏖️",t:"UAE coastline = 1,318 km. Fractal dimension D ≈ 1.2 (coastal paradox: finer measurement yields longer length).",cat:"n",tag:"tn",lab:"Nature"},
+  {i:"🌐",t:"Dubai hosts 200+ nationalities. Diversity index = 1−Σpᵢ² ≈ 0.995 — approaching theoretical maximum of 1.0.",cat:"m",tag:"tm",lab:"Modern"},
+  {i:"📿",t:"Tasbih has 99 beads — 99 = 9×11 = 3²×11. Sum 1+2+...+99 = 99×100/2 = 4,950 total prayers in one full count.",cat:"f",tag:"tf",lab:"Faith"},
+  {i:"🦁",t:"Arabian Sand Gazelle horn follows Fibonacci spiral — ratio Fₙ₊₁/Fₙ → φ = 1.618, the golden ratio.",cat:"n",tag:"tn",lab:"Nature"},
+  {i:"🏛️",t:"Louvre Abu Dhabi dome: 180m wide, 7,850 unique star panels — each computed via parametric geometry algorithms.",cat:"m",tag:"tm",lab:"Modern"},
+  {i:"⚓",t:"Dhow boat-building uses no nails — joints held by wood tension forces. Structural equilibrium: ΣF = 0, ΣM = 0.",cat:"t",tag:"tt",lab:"Tradition"},
+  {i:"💎",t:"Gold souk purity: 24K = pure gold. 18K = 18/24 = 75%. If price per gram = $60, 18K cost = 60 × 0.75 = $45/g.",cat:"c",tag:"tc",lab:"Culture"},
+  {i:"🕐",t:"UAE is UTC+4 — no daylight saving. Constant offset T_UAE = T_UTC + 4. A mathematical invariant since 1972.",cat:"m",tag:"tm",lab:"Modern"},
+  {i:"🚀",t:"Hope Probe: 493M km in 203 days. Average speed = 493×10⁶ / (203×86,400) ≈ 28,100 km/h.",cat:"m",tag:"tm",lab:"Modern"},
+  {i:"🎪",t:"Yas Marina F1 circuit: 5.281 km. At avg 220 km/h, lap time = 5.281/220 × 3600 ≈ 86.4 seconds.",cat:"m",tag:"tm",lab:"Modern"},
+  {i:"🌞",t:"UAE: 3,500 sunshine hours/year = 9.6 hrs/day. Solar potential 5.5 kWh/m²/day — top 5% globally.",cat:"n",tag:"tn",lab:"Nature"},
+  {i:"🎵",t:"Al Ayyala dance: rows of men in synchronised wave motion — constructive interference where amplitudes add.",cat:"t",tag:"tt",lab:"Tradition"},
+  {i:"🌿",t:"Ghaf tree (national tree) roots reach 30m deep — root depth R ∝ ln(drought_intensity), a logarithmic survival strategy.",cat:"n",tag:"tn",lab:"Nature"},
+  {i:"🏙️",t:"Dubai Metro: 75km, world's longest driverless. Headway = 90 seconds → frequency = 40 trains/hour per direction.",cat:"m",tag:"tm",lab:"Modern"},
+  {i:"◺",t:"UAE area = 83,600 km² — same as Austria. Surface area to coastline ratio: 1,318/83,600 ≈ 0.016 km coast/km².",cat:"n",tag:"tn",lab:"Nature"},
+  {i:"🤲",t:"Zakat = 2.5% of eligible wealth. Linear function Z(w) = 0.025 × max(w − nisab, 0). In UAE, nisab ≈ AED 5,600.",cat:"f",tag:"tf",lab:"Faith"},
+  {i:"⛵",t:"Pearl diving: divers descend to 14m depth. Pressure P = P₀ + ρgh = 101,325 + 1,025×9.8×14 ≈ 242 kPa.",cat:"t",tag:"tt",lab:"Tradition"},
+  {i:"🏔️",t:"Jebel Jais: 1,934m. Temperature drops ~6.5°C per 1,000m — summit is ~12.6°C cooler than sea level.",cat:"n",tag:"tn",lab:"Nature"},
+  {i:"📚",t:"Literacy rate: 54% (1971) → 97.9% (2023). Logistic growth L(t) converging to 100% — asymptotic ceiling.",cat:"m",tag:"tm",lab:"Modern"},
+  {i:"🏺",t:"Umm Al Nar culture (2500 BCE) — 4,523 years of history on UAE soil. H(now) = 2023 + 2500 = 4,523 years.",cat:"c",tag:"tc",lab:"Culture"},
+  {i:"🌺",t:"National flower Tribulus omanense: 5 petals in 5-fold symmetry. Pentagon diagonal/side = φ = 1.618 (golden ratio).",cat:"n",tag:"tn",lab:"Nature"},
+  {i:"🎭",t:"Al Razfa: tossed rifle reaches height H = v²sin²θ/(2g). At v=10m/s, θ=60°: H = 100×0.75/19.6 ≈ 3.8m.",cat:"t",tag:"tt",lab:"Tradition"},
+  {i:"💰",t:"ADIA sovereign fund $993B. Doubling time = ln(2)/r. At r=7%: doubles every 9.9 years → $4T by 2043.",cat:"m",tag:"tm",lab:"Modern"},
+  {i:"🌊",t:"Mangroves: 75 km² in Abu Dhabi. Each hectare sequesters 4× more CO₂ than tropical forest — exponential ecological value.",cat:"n",tag:"tn",lab:"Nature"},
+  {i:"🕌",t:"Adhan echoes at 5× daily. Sound travels 343 m/s — across Dubai's 35km in t = 35,000/343 ≈ 102 seconds.",cat:"f",tag:"tf",lab:"Faith"},
+  {i:"🐫",t:"Al Dhafra Festival: 25,000 camels. If each camel costs AED 5M avg, total value = 25,000 × 5M = AED 125 Billion.",cat:"t",tag:"tt",lab:"Tradition"},
+  {i:"🎓",t:"NYU Abu Dhabi acceptance rate < 4% — more selective than Harvard (3.4%). Competitive index C = admits/applicants → 0.",cat:"m",tag:"tm",lab:"Modern"},
+  {i:"🦜",t:"RAK has 400+ bird species. Migration distance ~4,000 km at avg 50 km/h → 80 hours non-stop flight.",cat:"n",tag:"tn",lab:"Nature"},
+  {i:"⚗️",t:"Oud (agarwood): up to $30,000/litre. Scent diffusion follows Fick's law: J = −D(dC/dx), concentration gradient driven.",cat:"t",tag:"tt",lab:"Tradition"},
+  {i:"🌅",t:"Fujairah faces east (Gulf of Oman) — first UAE emirate to receive sunrise. Earth rotates at 465 m/s at equator.",cat:"n",tag:"tn",lab:"Nature"},
+  {i:"🎯",t:"Arabic calligraphy letter proportions approach φ = 1.618 — mathematically proven to be the most visually harmonious ratio.",cat:"c",tag:"tc",lab:"Culture"},
+  {i:"🐠",t:"UAE coral reefs: 64 species. Coral growth = 1–3 cm/yr — logarithmic slow-down: G(t) = G₀ × ln(t+1)/ln(2).",cat:"n",tag:"tn",lab:"Nature"},
+  {i:"🏟️",t:"Zayed Sports City holds 43,000. Sound pressure at full capacity: L = L_one + 10×log₁₀(43,000) ≈ 110 dB.",cat:"m",tag:"tm",lab:"Modern"},
+  {i:"🌃",t:"Abu Dhabi planted 1.1M trees in Greening the Capital. CO₂ offset = 1.1×10⁶ × 22 kg/tree/yr ≈ 24,200 tonnes CO₂/yr.",cat:"m",tag:"tm",lab:"Modern"},
+  {i:"🧿",t:"Evil eye (Nazar) tradition: mathematically, P(warding harm) modelled as 1 − ε for arbitrarily small ε > 0.",cat:"t",tag:"tt",lab:"Tradition"},
+  {i:"🍖",t:"Ouzi (whole lamb): 30 kg for 20 guests = 1.5 kg/person. Protein ≈ 25g/100g cooked → 375g protein per guest.",cat:"c",tag:"tc",lab:"Culture"},
+  {i:"🏊",t:"UAE has 8 UNESCO sites. Cultural patrimony index grows as ∑ historical weight(i) for i = 1 to 8.",cat:"c",tag:"tc",lab:"Culture"},
+  {i:"🌙",t:"Ramadan fasting: ~14–16 hrs/day in UAE. Metabolic rate slows — body uses fat stores: E = fat × 37 kJ/g.",cat:"f",tag:"tf",lab:"Faith"},
+  {i:"🚁",t:"Dubai Air Show: world's largest aerospace event. 2023 deals worth $78B — one event, 78×10⁹ dollars of orders.",cat:"m",tag:"tm",lab:"Modern"},
+  {i:"🌊",t:"UAE desalination produces 5 billion litres/day — world's highest per capita. Energy cost ∝ osmotic pressure π = iCRT.",cat:"m",tag:"tm",lab:"Modern"},
+  {i:"🐚",t:"Fujairah coastline's nautilus shells — logarithmic spiral r = ae^(bθ) where b = cot(angle) ≈ 0.306, the same constant everywhere.",cat:"n",tag:"tn",lab:"Nature"},
+  {i:"🎠",t:"National Day fireworks: shell trajectory is parabolic y = x·tanθ − gx²/(2v²cos²θ), optimal angle θ = 45°.",cat:"c",tag:"tc",lab:"Culture"},
+  {i:"🔭",t:"UAE Space Agency founded 2014. Light from the Sun reaches UAE in t = 1.5×10¹¹ / 3×10⁸ = 500 seconds ≈ 8.3 min.",cat:"m",tag:"tm",lab:"Modern"},
+  {i:"🌡️",t:"UAE summer peak: 50°C. Heat index formula HI = f(T, RH) — at 50°C and 50% humidity, feels like 70°C.",cat:"n",tag:"tn",lab:"Nature"},
+  {i:"📡",t:"UAE's 5G network: signal travels at ~2/3 speed of light in cable → 2×10⁸ m/s. Latency across UAE (500km) ≈ 2.5ms.",cat:"m",tag:"tm",lab:"Modern"},
+  {i:"🎋",t:"Majlis (sitting room) culture: radius of hospitality is unlimited. In graph theory, the Majlis is a complete graph Kₙ where all n guests connect.",cat:"c",tag:"tc",lab:"Culture"},
+  {i:"⚡",t:"UAE electricity: 130 billion kWh/year. Nuclear plant Barakah: 4 reactors × 1,400 MW = 5,600 MW capacity.",cat:"m",tag:"tm",lab:"Modern"},
+  {i:"🌸",t:"Sheikh Mohammed's Year of Tolerance 2019: tolerance index T = 1 − |group differences| / max_possible — UAE approaches T = 1.",cat:"c",tag:"tc",lab:"Culture"},
+  {i:"🦢",t:"Al Ain oasis: UNESCO site, 3,000+ years. Ancient irrigation falaj channels follow gradient flow: Q = A × v = A × √(2gh).",cat:"n",tag:"tn",lab:"Nature"},
+  {i:"💻",t:"Dubai Silicon Oasis: 1,000+ companies. If each grows at 20%/yr, collective value V(t) = V₀ × (1.2)^t doubles every 3.8 yrs.",cat:"m",tag:"tm",lab:"Modern"},
+  {i:"🏄",t:"Liwa dunes: 300m tall. Sand angle of repose = 30–34° — above this, avalanche. tan(34°) ≈ 0.675, the critical slope.",cat:"n",tag:"tn",lab:"Nature"},
+  {i:"🎶",t:"Leiwah music tradition uses repetitive drumming — frequency analysis shows dominant harmonic at f, 2f, 3f (harmonic series).",cat:"t",tag:"tt",lab:"Tradition"},
+  {i:"🏡",t:"Traditional Barjeel (wind tower) cools homes using convection: hot air rises, cooler air drawn in — Bernoulli's principle.",cat:"t",tag:"tt",lab:"Tradition"},
+  {i:"🌍",t:"UAE sends aid to 100+ countries. Network graph G = (V,E) with |V| = 100 recipient nodes — one of world's most connected aid donors.",cat:"c",tag:"tc",lab:"Culture"},
+  {i:"🎩",t:"UAE happiness index 2023: ranked top 20 globally. Happiness H = f(GDP, health, freedom, trust) — UAE scores above EU average.",cat:"m",tag:"tm",lab:"Modern"},
+  {i:"🦩",t:"Flamingos visit Abu Dhabi wetlands in flocks of 2,000+. Collective motion modelled by Reynolds flocking equations (boids model).",cat:"n",tag:"tn",lab:"Nature"},
+  {i:"🍯",t:"Sidr honey from UAE mountains: one of the world's rarest. Bees travel 3 km radius — search area = π × 3² ≈ 28.3 km².",cat:"n",tag:"tn",lab:"Nature"},
+  {i:"🕍",t:"UAE has 40+ synagogues, churches, temples — one of the most religiously diverse nations. Diversity entropy H = −Σpᵢlog(pᵢ).",cat:"f",tag:"tf",lab:"Faith"},
+  {i:"🎪",t:"Global Village Dubai: 90 countries represented. If each has a 100m² pavilion, total area = 9,000 m² = 0.9 hectares of culture.",cat:"c",tag:"tc",lab:"Culture"},
+  {i:"🔬",t:"MBZUAI (AI university) founded 2019 — world's first graduate-only AI university. Research output doubles every 2 years (Moore-like).",cat:"m",tag:"tm",lab:"Modern"},
+  {i:"💧",t:"UAE rainfall: ~100mm/year. Annual water deficit = consumption − rainfall = 4,000 − 100 = 3,900mm compensated by desalination.",cat:"n",tag:"tn",lab:"Nature"},
+  {i:"🦗",t:"UAE insect diversity: 3,000+ species despite desert. Exponential diversity D(t) = D₀ × eʳᵗ tracked over rehabilitation zones.",cat:"n",tag:"tn",lab:"Nature"},
+  {i:"🎓",t:"UAE spends 22% of federal budget on education — one of the world's highest ratios. Education ROI compounds like interest.",cat:"m",tag:"tm",lab:"Modern"},
+  {i:"🌐",t:"Dubai Internet City established 2000. Tech GDP grew from 0% to 11% in 23 years — CAGR = (11/0.1)^(1/23) − 1 ≈ 24%.",cat:"m",tag:"tm",lab:"Modern"},
+  {i:"🦔",t:"Arabian hedgehog: nocturnal desert survivor. Body temperature regulation follows Newton's Law of Cooling: dT/dt = −k(T−T_env).",cat:"n",tag:"tn",lab:"Nature"},
+  {i:"⛩️",t:"Sheikh Zayed's philosophy: 'A nation without heritage is a nation without identity.' Heritage h(t) compounds — never depreciates.",cat:"c",tag:"tc",lab:"Culture"},
+  {i:"🌊",t:"UAE tidal range: 0.5–2m (semi-diurnal tides, twice daily). Tidal frequency = 2/24.8 hr = 0.0806 cycles/hour.",cat:"n",tag:"tn",lab:"Nature"},
+  {i:"🎠",t:"Al Hosn fort in Abu Dhabi: built 1761. Age = 2024−1761 = 263 years. Carbon-14 dating of organic material uses N(t) = N₀ × 2^(−t/5,730).",cat:"c",tag:"tc",lab:"Culture"},
+  {i:"🤖",t:"UAE AI Strategy 2031 aims for 25% of government services automated by AI. Automation A(t) = 1−e^(−λt), logistic saturation.",cat:"m",tag:"tm",lab:"Modern"},
+  {i:"🌡️",t:"UAE geothermal gradient: 30°C/km below surface. Drill 10km → T = 20 + 30×10 = 320°C — potential future energy source.",cat:"n",tag:"tn",lab:"Nature"},
+  {i:"🎭",t:"Nawwaf — oral poetry (nabati): metre and rhythm follow mathematical patterns. Syllable counts per line form arithmetic sequences.",cat:"t",tag:"tt",lab:"Tradition"},
+  {i:"🐬",t:"UAE waters: 25 dolphin species. Pod sizes follow power-law distribution P(n) ∝ n^(−α) — common in social animal groups.",cat:"n",tag:"tn",lab:"Nature"},
+  {i:"🌱",t:"UAE's clean energy target: 44% by 2050, 90% by 2071. Growth modelled as logistic curve — same equation as population saturation.",cat:"m",tag:"tm",lab:"Modern"},
+  {i:"🏰",t:"Ruler's diwan: open door policy since 1971. Accessibility function A = 1 (constant). Every citizen can reach the ruler — a flat hierarchy graph.",cat:"c",tag:"tc",lab:"Culture"},
+  {i:"🦋",t:"UAE butterfly species: 80+. Wing pattern symmetry group is D₂ (bilateral) — reflection symmetry across vertical axis.",cat:"n",tag:"tn",lab:"Nature"},
+  {i:"📰",t:"Arabic language has 28 letters. Number of possible 3-letter Arabic roots = 28³ = 21,952 — basis of Arabic word formation.",cat:"c",tag:"tc",lab:"Culture"},
+  {i:"⚽",t:"UAE football league founded 1973. 14 top-flight clubs. If each plays every other twice: matches = 2 × C(14,2) = 2×91 = 182/season.",cat:"m",tag:"tm",lab:"Modern"},
+  {i:"🌠",t:"UAE dark sky reserves: Hatta and Liwa. Light pollution model: brightness B ∝ 1/r² from city sources — inverse square law.",cat:"n",tag:"tn",lab:"Nature"},
+  {i:"🧠",t:"UAE brain drain reversal: now net brain gain. Human capital H = Σ(years_education × productivity) — growing exponentially.",cat:"m",tag:"tm",lab:"Modern"},
+  {i:"🎪",t:"Hatta heritage village: 3000-year-old falaj. Water flow Q = Av where A = channel area, v = √(2gh) — ancient hydraulics.",cat:"t",tag:"tt",lab:"Tradition"},
+  {i:"🌍",t:"Mohammed Bin Rashid Global Initiatives: $1B+ in humanitarian projects. Social impact multiplier M = total beneficiaries / $investment.",cat:"c",tag:"tc",lab:"Culture"},
+  {i:"🔋",t:"Noor Abu Dhabi solar farm: 3.2GW installed. Area = 20 km². Power density = 3,200/20 = 160 MW/km² — world class efficiency.",cat:"m",tag:"tm",lab:"Modern"},
+  {i:"🌊",t:"UAE underwater hotel (Anantara): 3m below sea. Pressure on window = ρgh = 1,025 × 9.8 × 3 ≈ 30,135 Pa above atmosphere.",cat:"m",tag:"tm",lab:"Modern"},
+  {i:"🦅",t:"UAE national emblem: golden falcon with shield. Falcon wingbeat frequency ≈ 4 Hz — 4 cycles/second during hover.",cat:"c",tag:"tc",lab:"Culture"},
+  {i:"💫",t:"UAE 2071 vision: first country to achieve post-oil prosperity by the century mark. K(2071) = K₀ × e^(0.08×100) ≈ 3,000× initial kindness.",cat:"m",tag:"tm",lab:"Modern"},
+  {i:"🏅",t:"UAE Olympic medals have grown from 0 (1971) to 8 by 2023. Medal count M(t) follows step-function with exponential trend.",cat:"m",tag:"tm",lab:"Modern"},
+  {i:"🌹",t:"Emirati wedding: henna, music, 7 days of celebration. Traditionally 7 is sacred — 7 emirates, 7 pillars of Islam's ethical code.",cat:"t",tag:"tt",lab:"Tradition"},
+  {i:"🎆",t:"UAE holds the world record for largest firework (2018): 26m diameter shell. Explosion radius r = 13m, volume = (4/3)πr³ ≈ 9,203 m³.",cat:"c",tag:"tc",lab:"Culture"},
+  {i:"🌐",t:"UAE's internet speed average: 238 Mbps (2023). Data transmitted in 1 hour = 238×3,600 Mb ≈ 107 GB — a nation always connected.",cat:"m",tag:"tm",lab:"Modern"},
+];
+
+/* ── Render facts ── */
+const fg=document.getElementById('fg');
+function renderFacts(arr){
+  fg.innerHTML='';
+  arr.forEach((f,i)=>{
+    const d=document.createElement('div');
+    d.className='fc';
+    d.innerHTML=`<span class="fc-num">#${String(i+1).padStart(3,'0')}</span>
+      <span class="fc-icon">${f.i}</span>
+      <div class="fc-text">${f.t}</div>
+      <span class="fc-tag ${f.tag}">${f.lab}</span>`;
+    fg.appendChild(d);
+  });
+}
+renderFacts(facts);
+
+function filt(cat,btn){
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderFacts(cat==='all'?facts:facts.filter(f=>f.cat===cat));
+}
+
+/* ══ KINDNESS BARS ══ */
+const kindData={
+  "Aid & Development":[
+    ["Foreign development aid (2023)","$7.4B",95],
+    ["Disaster relief deployments","140+ countries",88],
+    ["Refugee support programs","$1.2B/yr",82],
+  ],
+  "Humanitarian":[
+    ["Field hospitals deployed","50+ globally",90],
+    ["Food aid tonnes (2023)","250,000 tonnes",85],
+    ["Medical missions abroad","200+/yr",78],
+  ],
+  "Education & Knowledge":[
+    ["Scholarships given abroad","15,000+/yr",72],
+    ["Libraries & schools built","1,200+ globally",80],
+    ["Research funding internationally","$400M",68],
+  ],
+  "Environment":[
+    ["Trees planted (Greening UAE)","100M by 2030",75],
+    ["Marine protected areas","25% of territorial sea",70],
+    ["Mangrove restoration","+10%/yr",65],
+  ],
+};
+const kb=document.getElementById('kb');
+Object.entries(kindData).forEach(([cat,rows])=>{
+  const ct=document.createElement('div');
+  ct.className='kcat';ct.textContent=cat;kb.appendChild(ct);
+  rows.forEach(([lab,val,pct])=>{
+    const r=document.createElement('div');r.className='krow';
+    r.innerHTML=`<div class="klab">${lab}</div>
+      <div class="ktrack"><div class="kfill" style="width:${pct}%"></div></div>
+      <div class="kval">${val}</div>`;
+    kb.appendChild(r);
+  });
+});
+
+/* ══ TIMELINE ══ */
+const tlData=[
+  {yr:"1971 — Year 0",ev:"The Union is Born",desc:"December 2: Sheikh Zayed unites 6 emirates. Ras Al Khaimah joins 1972 → 7 emirates. A set |U| = 7 forming a single political entity.",math:"7∪1 = United Nation | Pop: 1.8×10⁵ → target: 2×10⁷",maj:true},
+  {yr:"1973 — Year 2",ev:"UAE Dirham & Currency Unity",desc:"AED replaces previous currencies. Pegged at 3.67 USD for 50+ years — a mathematical invariant. Inflation absorbed internally, peg maintained as a constant.",math:"AED/USD = 3.673 (fixed) | 50-year invariant"},
+  {yr:"1981 — Year 10",ev:"GCC Founded",desc:"UAE co-founds Gulf Cooperation Council with 5 neighbours. Trade volume: S(n) = 6² × base → 36× amplification through cooperation network.",math:"|GCC| = 6 | Trade amplification = n² network effect",maj:true},
+  {yr:"1985 — Year 14",ev:"Emirates Airline — 2 Planes to 270+",desc:"Launched with $10M and 2 aircraft. F(t) = 2 × (1.12)³⁸ ≈ 270 planes today. Exponential fleet growth perfectly modelled.",math:"F(38) = 2 × 1.12³⁸ ≈ 270 | Annual growth rate: 12%"},
+  {yr:"1995 — Year 24",ev:"Dubai Internet City Foundation",desc:"Zero tech firms to 2,000+ in 28 years. CAGR = (2000/1)^(1/28) − 1 ≈ 30%. Technology growth followed Moore's Law doubling every ~2.3 years.",math:"Tech GDP CAGR ≈ 30% | Doubling time ≈ 2.3 years"},
+  {yr:"2004 — Year 33",ev:"Sheikh Zayed — A Legacy Infinite",desc:"The founding father passes. His kindness K(t) is mathematically infinite: lim(t→∞)K(t) = ∞. Schools, hospitals, nations helped — a divergent series of good.",math:"lim K(t) = ∞ as t→∞ | Zayed's legacy: divergent sum",maj:true},
+  {yr:"2010 — Year 39",ev:"Burj Khalifa Opens — 828m",desc:"Global maximum of human vertical ambition. 22M man-hours of labour. If stacked as seconds: 22×10⁶ ÷ 86,400 = 254.6 days of continuous work.",math:"828m = max(f(x)) | 22×10⁶ man-hours = 2,511 person-years"},
+  {yr:"2014 — Year 43",ev:"UAE Space Agency & Mars Mission",desc:"Hope Probe announced. Distance to Mars: 54–401M km. Signal delay: t = d/c. Minimum: 54.6×10⁶ / (3×10⁵) ≈ 182 seconds (3 min) at closest approach.",math:"t_signal = d/c | t_min ≈ 3 min | t_max ≈ 22 min"},
+  {yr:"2021 — Year 50",ev:"Golden Jubilee + Hope Reaches Mars",desc:"50 years celebrated as Hope enters Mars orbit Feb 9. Half-century = 50 = 10^1.699. The probe's 493M km journey in 203 days averaged 28,100 km/h.",math:"50 = 10^log(50) | Speed = 4.93×10⁸ / (1.75×10⁷) = 28,100 km/h",maj:true},
+  {yr:"2022 — Year 51",ev:"World's #1 in Giving Index",desc:"UAE tops the World Giving Index. Foreign aid $7.4B = 0.7% of GNI, meeting the UN target exactly. K(t) achieves its global maximum value.",math:"K(2022) = global max | Aid/GNI = 0.7% = UN target ✓"},
+  {yr:"2023 — Year 52",ev:"COP28 Hosted in Dubai",desc:"UAE hosts world climate summit. Carbon reduction pledged: 43% by 2030. Decay model: C(t) = C₀ × e^(−0.079t). At t=7: C(7) = C₀ × 0.57.",math:"C(t) = C₀·e^(−0.079t) | k = ln(0.57)/7 = −0.079/yr"},
+  {yr:"2031 — Year 60 (Projected)",ev:"UAE Centennial 2031 Education Goals",desc:"Target: top 10 globally in education quality. GDP projected at $860B if r=7% maintained. Doubling time = ln(2)/0.07 ≈ 9.9 years.",math:"GDP(2031) = 500 × 1.07⁸ ≈ $860B | Doubling time ≈ 9.9 yr"},
+  {yr:"2050 — Year 79",ev:"UAE Net-Zero Target",desc:"Clean energy: 44% of mix. Carbon net-zero pathway requires removing 150M tonnes CO₂/yr — a geometric reduction in emissions by factor 0.96/yr from 2023.",math:"E(t) = E₀ × 0.96^t | E(2050) ≈ E₀ × 0.35 = net zero path"},
+  {yr:"2071 — Year 100",ev:"The Centennial — A Century Complete",desc:"UAE completes 100 years. GDP projected $2.4–4T. Population ~20M. Kindness series K = Σ(1.08ⁿ) for n=1..100 ≈ 12,000× base — a century of compounding goodness.",math:"S₁₀₀ = (1.08¹⁰⁰−1)/0.08 ≈ 12,000 | 1971 + 10² = 2071 ✓",maj:true},
+];
+const tl=document.getElementById('tl');
+tlData.forEach((e,idx)=>{
+  const d=document.createElement('div');
+  d.className='tli';d.style.animationDelay=(idx*0.05)+'s';
+  d.innerHTML=`<div class="tli-dot${e.maj?' maj':''}"></div>
+    <div class="tli-yr">${e.yr}</div>
+    <div class="tli-ev">${e.ev}</div>
+    <div class="tli-desc">${e.desc}</div>
+    <div class="tli-math">${e.math}</div>`;
+  tl.appendChild(d);
+});
+
+/* ══ PROJECTIONS ══ */
+const projData=[
+  {h:"Population 2071",formula:"P(t) = 180,000 × (1.18)^t",body:"If UAE maintains its immigration-inclusive growth model at 1.8%/yr from 2023, population reaches ~18–22 million by 2071. However, if AI-driven productivity reduces need for labour, growth may slow: logistic ceiling at 25M.",val:"~18–22 million (central estimate)"},
+  {h:"GDP per Capita 2071",formula:"GDP_pc = GDP_total / Population",body:"If GDP grows at r=4% (mature economy) to $2.4T and population is 20M: GDP per capita = $120,000/person — among world's top 3. Even at 2.5% growth, $1.8T / 20M = $90,000/person.",val:"$90,000–$120,000 per person"},
+  {h:"Technology Singularity Risk",formula:"AI(t) = A₀ × 2^(t/2) → ∞",body:"Moore's Law extrapolated to 2071: computing power 2^(48) ≈ 280 trillion× current capacity. UAE's AI Strategy must manage this inflection — mathematical discontinuity in the growth function.",val:"Compute: 2^48 × today = incomprehensible"},
+  {h:"Renewable Energy 2071",formula:"Solar(t) = S₀ × (1−e^(−λt))",body:"UAE solar potential is virtually unlimited — 5.5 kWh/m²/day. With 90% clean energy target by 2071, and area for solar = 5% of UAE's desert: potential 500 GW installed. The equation saturates at physical limits.",val:"~500 GW potential | 90% clean mix"},
+  {h:"Kindness Compound 2071",formula:"K(100) = K₀ × (1.08)^100",body:"If UAE's giving grows at 8%/yr compounded (consistent with historical trend), K(2071) ≈ K₀ × 2,200. Total cumulative aid given over the century: ∫₀¹⁰⁰ K₀·e^(0.077t) dt ≈ 130× K₀ = ~$1 Trillion in aid.",val:"$1 Trillion cumulative aid by 2071"},
+  {h:"Water Security Mathematics",formula:"W_deficit = Demand − Supply",body:"UAE water demand growing at 4%/yr. Desalination must scale: capacity C(t) = C₀×e^(0.04t). By 2071 demand = 5× current. Nuclear energy from Barakah powers desalination — energy–water nexus solved by exponential investment.",val:"5× current desalination capacity needed"},
+  {h:"Space Economy by 2071",formula:"Space GDP = α × global_space_economy",body:"Global space economy projected at $3–4T by 2071. UAE targets 1% share = $30–40B. UAE Space Agency's Hope Probe ROI: $200M investment → global prestige worth billions. Space: the new exponential economy.",val:"UAE space GDP target: $30–40B"},
+  {h:"Carbon Net-Zero Math",formula:"Emissions(t) = E₀·e^(−kt), k=0.055",body:"To reach net-zero by 2050, UAE must reduce emissions by 5.5%/yr compound. If base = 200M tonnes CO₂: E(2050) = 200 × e^(−0.055×27) ≈ 200 × 0.23 ≈ 46M tonnes — remaining offset by blue carbon (mangroves, seagrass).",val:"Net-zero 2050: 46M tonnes residual → offset"},
+];
+const pg=document.getElementById('pg');
+projData.forEach(p=>{
+  const d=document.createElement('div');d.className='proj-card';
+  d.innerHTML=`<h3>${p.h}</h3>
+    <div class="proj-formula">${p.formula}</div>
+    <p>${p.body}</p>
+    <div class="proj-val">${p.val}</div>`;
+  pg.appendChild(d);
+});
+</script>
+</body>
+</html>
